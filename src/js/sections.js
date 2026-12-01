@@ -120,7 +120,7 @@ function renderClients() {
   if (!container || !clients?.items?.length) return;
   const card = (client) => {
     const inner = `
-      <img src="${client.logo}" alt="${client.name} logo" class="client-logo" loading="lazy" width="48" height="48" decoding="async" />
+      ${client.logo ? `<img src="${client.logo}" alt="${client.name} logo" class="client-logo" loading="lazy" width="48" height="48" decoding="async" />` : ''}
       <span class="client-text">
         <span class="client-name">${client.name}</span>
         ${client.industry ? `<span class="client-industry">${client.industry}</span>` : ''}

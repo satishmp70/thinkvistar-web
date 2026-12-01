@@ -3,6 +3,7 @@
 // aria-describedby) and submits with fetch(); without it the browser posts the
 // form natively, so enquiry data never travels in a URL.
 import { byId } from './lib/dom.js';
+import { getJourneySummary } from './tracker.js';
 
 const LETTER = /\p{L}/u;
 const EMAIL = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}$/;
@@ -160,10 +161,14 @@ async function submitEnquiry(form, statusEl, inputs) {
 
   let serverMessage = '';
   try {
+    const formData = new FormData(form);
+    const journey = getJourneySummary();
+    formData.set('_landingPage', journey.landing);
+    formData.set('_visitedPages', journey.visitedPages);
     const response = await fetch(form.action, {
       method: 'POST',
       headers: { Accept: 'application/json' },
-      body: new FormData(form),
+      body: formData,
     });
     const result = await response.json().catch(() => ({}));
     if (response.status === 422 && result.errors) {

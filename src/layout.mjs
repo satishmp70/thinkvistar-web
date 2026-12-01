@@ -9,6 +9,7 @@ const ICON = {
   phone: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>',
   pin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>',
   menu: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>',
+  chevron: '<svg class="nav-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>',
 };
 
 // Logo with responsive candidates (see tools/make-logo-variants.py). Sizes mirror the CSS heights
@@ -81,11 +82,27 @@ export function renderPage(page, body, { assets, data }) {
   const robots = page.noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1';
   const navItem = (l, cls) => {
     const active = isActive(l.href, page.path);
-    return `<li><a href="${l.href}" class="${cls}${active ? ' active' : ''}"${active ? ' aria-current="page"' : ''}>${l.label}</a></li>`;
+    if (!l.children?.length) {
+      return `<li><a href="${l.href}" class="${cls}${active ? ' active' : ''}"${active ? ' aria-current="page"' : ''}>${l.label}</a></li>`;
+    }
+    if (cls === 'nav-link') {
+      const items = l.children.map((child) => {
+        const subActive = isActive(child.href, page.path);
+        return `<li><a href="${child.href}" class="nav-dropdown-link${subActive ? ' active' : ''}"${subActive ? ' aria-current="page"' : ''}><strong>${esc(child.label)}</strong>${child.description ? `<span>${esc(child.description)}</span>` : ''}</a></li>`;
+      }).join('');
+      return `<li class="nav-item-dropdown"><a href="${l.href}" class="${cls}${active ? ' active' : ''}"${active ? ' aria-current="page"' : ''}>${l.label}${ICON.chevron}</a><ul class="nav-dropdown">${items}</ul></li>`;
+    }
+    const subItems = l.children.map((child) => {
+      const subActive = isActive(child.href, page.path);
+      return `<li><a href="${child.href}" class="mobile-nav-sublink${subActive ? ' active' : ''}"${subActive ? ' aria-current="page"' : ''}>${esc(child.label)}</a></li>`;
+    }).join('');
+    return `<li><a href="${l.href}" class="${cls}${active ? ' active' : ''}"${active ? ' aria-current="page"' : ''}>${l.label}</a><ul class="mobile-nav-sublinks">${subItems}</ul></li>`;
   };
   const nav = data.navigation.links.map((l) => navItem(l, 'nav-link')).join('');
   const navMobile = data.navigation.links.map((l) => navItem(l, 'mobile-nav-link')).join('');
   const footLinks = (list) => list.map((l) => `<li><a href="${l.href}" class="footer-link">${l.label}</a></li>`).join('');
+  const waNumber = (contact.whatsapp || '').replace(/\D/g, '');
+  const waHref = `https://wa.me/${waNumber}?text=Hi%20Thinkvistar%2C%20I%27d%20like%20to%20discuss%20a%20project.`;
   const scripts = page.scripts || ['main'];
   const html = body.replace('<!--FAQ-->', page.faq ? faqSection(page.faq, page.faqOptions) : '');
 
@@ -141,6 +158,7 @@ ${scripts.map((s) => `  <script type="module" src="/assets/${assets[s]}"></scrip
       <div class="top-bar-left">
         <a href="mailto:${contact.email}" id="topBarEmail">${ICON.mail}<span>${contact.email}</span></a>
         <a href="tel:${contact.whatsapp}" id="topBarPhone">${ICON.phone}<span>${contact.phone}</span></a>
+        <a href="${waHref}" target="_blank" rel="noopener noreferrer" id="topBarWhatsapp">${icon('whatsapp')}<span>WhatsApp</span></a>
       </div>
       <div class="top-bar-right">
         <span id="topBarLocation">${ICON.pin}<span>${contact.location}</span></span>
@@ -215,6 +233,7 @@ ${html.trimEnd()}
       <p class="footer-legal-note">Information on this website is general and indicative; it is not an offer and gives no guarantee. Commitments are made only in a signed Statement of Work. Third-party names and logos belong to their owners and are used only to identify technologies; no affiliation or endorsement is implied.</p>
     </div>
   </footer>
+  <a href="${waHref}" target="_blank" rel="noopener noreferrer" class="floating-whatsapp" aria-label="Chat on WhatsApp">${icon('whatsapp')}<span>WhatsApp</span></a>${SITE.cloudflareAnalyticsToken ? `\n  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"${esc(SITE.cloudflareAnalyticsToken)}"}'></script>` : ''}
 </body>
 </html>
 `;

@@ -7,6 +7,7 @@ import { initMotion } from './motion.js';
 import { initContactForm } from './forms.js';
 import { initEstimator } from './estimator.js';
 import { initProjectFilter } from './projects.js';
+import { initTracker } from './tracker.js';
 
 async function start() {
   if (!isPrerendered()) {
@@ -15,6 +16,7 @@ async function start() {
   }
   initEstimator(); // also run while pre-rendering, so the saved HTML shows results for the default choices
   if (isPrerendering()) return; // interaction state (novalidate, listeners, inert) must not be saved into the HTML
+  initTracker();
   initShell();
   initContactForm();
   initProjectFilter();

@@ -1,75 +1,75 @@
 {
  "/": {
-  "hash": "S7sHygB-",
-  "date": "2026-11-16"
+  "hash": "ArCookER",
+  "date": "2026-12-01"
  },
  "/services/": {
-  "hash": "JeEskUcr",
-  "date": "2026-11-16"
+  "hash": "yGrUGmI3",
+  "date": "2026-12-01"
  },
  "/industries/": {
-  "hash": "1kcEfD4E",
-  "date": "2026-11-16"
+  "hash": "slUXfXH5",
+  "date": "2026-12-01"
  },
  "/tech-stack/": {
-  "hash": "2BdPI6KA",
-  "date": "2026-11-16"
+  "hash": "aYhBccS-",
+  "date": "2026-12-01"
  },
  "/projects/": {
-  "hash": "uFjMZHlw",
-  "date": "2026-11-16"
+  "hash": "4QYM5MCD",
+  "date": "2026-12-01"
  },
  "/about/": {
-  "hash": "NE6sCChk",
-  "date": "2026-11-16"
+  "hash": "2fxE5fL6",
+  "date": "2026-12-01"
  },
  "/estimator/": {
-  "hash": "zyKOU86C",
-  "date": "2026-11-16"
+  "hash": "e-aTLBb7",
+  "date": "2026-12-01"
  },
  "/contact/": {
-  "hash": "kdIi2tEo",
-  "date": "2026-11-16"
+  "hash": "6kxbkCtr",
+  "date": "2026-12-01"
  },
  "/privacy/": {
-  "hash": "RVl1sdFZ",
-  "date": "2026-11-16"
+  "hash": "3YWU8ocy",
+  "date": "2026-12-01"
  },
  "/terms/": {
-  "hash": "5f5yYxCZ",
-  "date": "2026-11-16"
+  "hash": "WDICLnK_",
+  "date": "2026-12-01"
  },
  "/services/saas-development/": {
-  "hash": "8WOcCMLL",
-  "date": "2026-11-16"
+  "hash": "Fu2hasX2",
+  "date": "2026-12-01"
  },
  "/services/mobile-app-development/": {
-  "hash": "MUpNPTFV",
-  "date": "2026-11-16"
+  "hash": "4l-EJ5Aw",
+  "date": "2026-12-01"
  },
  "/services/web-application-development/": {
-  "hash": "PcCDklgN",
-  "date": "2026-11-16"
+  "hash": "j-LJppIg",
+  "date": "2026-12-01"
  },
  "/services/headless-cms-development/": {
-  "hash": "aKdPK2wa",
-  "date": "2026-11-16"
+  "hash": "F_osXWQX",
+  "date": "2026-12-01"
  },
  "/services/ai-automation/": {
-  "hash": "fxPTzB-M",
-  "date": "2026-11-16"
+  "hash": "XLQFEM88",
+  "date": "2026-12-01"
  },
  "/services/legacy-application-modernization/": {
-  "hash": "zO1Q-RK-",
-  "date": "2026-11-16"
+  "hash": "1TcJBnsp",
+  "date": "2026-12-01"
  },
  "/services/cloud-support-maintenance/": {
-  "hash": "LqL8lCM-",
-  "date": "2026-11-16"
+  "hash": "Z0Dzp3lr",
+  "date": "2026-12-01"
  },
  "/software-development-company-mumbai/": {
-  "hash": "adaOk8w-",
-  "date": "2026-11-16"
+  "hash": "c6_eI6sV",
+  "date": "2026-12-01"
  },
  "/case-study/": {
   "hash": "TDpLg1Po",
@@ -79,5 +79,25 @@
   "hash": "8tH0IyeJ",
   "date": "2026-09-29"
  },
- "_algorithm": 2
+ "_algorithm": 2,
+ "/products/": {
+  "hash": "x8wDuHyP",
+  "date": "2026-12-01"
+ },
+ "/products/real-estate-cms/": {
+  "hash": "6-UYrJ1N",
+  "date": "2026-12-01"
+ },
+ "/products/school-management-system/": {
+  "hash": "8VAN_LRj",
+  "date": "2026-12-01"
+ },
+ "/products/hospital-management-cms/": {
+  "hash": "vP-z4iTU",
+  "date": "2026-12-01"
+ },
+ "/products/hrms-project-management/": {
+  "hash": "RshmPGm2",
+  "date": "2026-12-01"
+ }
 }

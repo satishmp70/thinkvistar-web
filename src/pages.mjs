@@ -15,6 +15,7 @@
 // the same source, so markup always matches visible content.
 
 import { SERVICE_PAGES, serviceUrl, serviceBody } from './service-pages.mjs';
+import { PRODUCT_PAGES, productUrl, productsOverviewBody, productBody } from './product-pages.mjs';
 
 export const SITE = {
   origin: 'https://thinkvistar.com',
@@ -24,6 +25,8 @@ export const SITE = {
   // Paste the content="" token from Google Search Console / Bing Webmaster Tools
   // (HTML-tag verification) here, or verify by DNS and leave these empty.
   verification: { google: '', bing: '' },
+  // Read from CF_ANALYTICS_TOKEN env var at build time (never hardcode in source).
+  cloudflareAnalyticsToken: (process.env.CF_ANALYTICS_TOKEN || '').trim(),
   indexNowKey: '6203a3005a68877cc6457e44f80947a0',
   ogImage: '/images/og/thinkvistar-og.png',
   address: {
@@ -172,6 +175,30 @@ export const pages = [
       itemListElement: SERVICE_PAGES.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: SITE.origin + serviceUrl(p.slug) })),
     }],
   },
+  {
+    path: '/products/', out: 'products/index.html', sitemap: true,
+    bodyHtml: () => productsOverviewBody(),
+    title: 'Software Products: Real Estate, School, Hospital | Thinkvistar',
+    description: 'Explore Thinkvistar software products: Real Estate CMS (PWA), School Management System with bus tracking app, Hospital CMS, and HRMS & Project Management.',
+    breadcrumb: [['Products', '/products/']],
+    schema: () => [{
+      '@type': 'ItemList', '@id': `${SITE.origin}/products/#list`, name: 'Thinkvistar software products',
+      itemListElement: PRODUCT_PAGES.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: SITE.origin + productUrl(p.slug) })),
+    }],
+  },
+  ...PRODUCT_PAGES.map((pp) => ({
+    path: productUrl(pp.slug), out: `products/${pp.slug}/index.html`, sitemap: true,
+    bodyHtml: () => productBody(pp),
+    title: pp.title, description: pp.description,
+    breadcrumb: [['Products', '/products/'], [pp.name, productUrl(pp.slug)]],
+    faq: pp.faq, faqOptions: { title: 'Frequently asked questions' },
+    schema: () => [{
+      '@type': 'SoftwareApplication', '@id': `${SITE.origin}${productUrl(pp.slug)}#product`, name: pp.name,
+      applicationCategory: 'BusinessApplication', operatingSystem: 'Web, iOS, Android',
+      description: pp.description, url: SITE.origin + productUrl(pp.slug),
+      provider: { '@id': SITE.orgId },
+    }],
+  })),
   {
     path: '/industries/', out: 'industries/index.html', body: 'industries.html', sitemap: true,
     title: 'Industry Software: Healthcare, Fintech, Retail | Thinkvistar',

@@ -75,6 +75,32 @@
     "href": "/services/"
    },
    {
+    "label": "Products",
+    "href": "/products/",
+    "children": [
+     {
+      "label": "Real Estate CMS",
+      "description": "End-to-end construction, sales, recovery & RERA PWA",
+      "href": "/products/real-estate-cms/"
+     },
+     {
+      "label": "School Management System",
+      "description": "School ERP with mobile app & live bus tracking",
+      "href": "/products/school-management-system/"
+     },
+     {
+      "label": "Hospital Management CMS",
+      "description": "OPD, IPD, EMR, billing, lab & pharmacy management",
+      "href": "/products/hospital-management-cms/"
+     },
+     {
+      "label": "HRMS & Project Management",
+      "description": "Attendance, payroll, leave & project tracking",
+      "href": "/products/hrms-project-management/"
+     }
+    ]
+   },
+   {
     "label": "Stack",
     "href": "/tech-stack/"
    },
@@ -115,68 +141,6 @@
    "AI & Automation"
   ]
  },
- "marqueeTechnologies": [
-  {
-   "name": "React",
-   "logo": "react",
-   "category": "Frontend"
-  },
-  {
-   "name": "Next.js",
-   "logo": "nextdotjs",
-   "category": "Framework"
-  },
-  {
-   "name": "Node.js",
-   "logo": "nodedotjs",
-   "category": "Backend"
-  },
-  {
-   "name": "Vercel",
-   "logo": "vercel",
-   "category": "Edge Cloud"
-  },
-  {
-   "name": "Firebase",
-   "logo": "firebase",
-   "category": "Cloud Backend"
-  },
-  {
-   "name": "AWS",
-   "icon": "aws",
-   "category": "Infrastructure"
-  },
-  {
-   "name": "MongoDB",
-   "logo": "mongodb",
-   "category": "Database"
-  },
-  {
-   "name": "TypeScript",
-   "logo": "typescript",
-   "category": "Language"
-  },
-  {
-   "name": "GraphQL",
-   "logo": "graphql",
-   "category": "API"
-  },
-  {
-   "name": "PostgreSQL",
-   "logo": "postgresql",
-   "category": "Database"
-  },
-  {
-   "name": "Docker",
-   "logo": "docker",
-   "category": "Containers"
-  },
-  {
-   "name": "Tailwind CSS",
-   "logo": "tailwindcss",
-   "category": "Styling"
-  }
- ],
  "services": [
   {
    "id": "custom-saas",
@@ -317,280 +281,6 @@
   ],
   "note": "Don’t see your industry? Every engagement starts with understanding how your business works."
  },
- "projectCategories": [
-  "All",
-  "SaaS",
-  "CMS",
-  "Web App",
-  "Custom Software"
- ],
- "projects": [
-  {
-   "id": "cloudmetrics-saas-platform",
-   "isPlaceholder": true,
-   "badge": "SaaS Platform",
-   "title": "CloudMetrics",
-   "category": "SaaS",
-   "clientType": "Solution blueprint · Usage-based SaaS",
-   "description": "How we would build real-time telemetry and automated usage-based billing for a multi-tenant SaaS product.",
-   "image": "/images/projects/project-saas.svg",
-   "technologies": [
-    "React",
-    "TypeScript",
-    "Node.js",
-    "PostgreSQL",
-    "TimescaleDB",
-    "Redis",
-    "Stripe"
-   ],
-   "url": "#projects",
-   "caseStudyUrl": "/case-study/?id=cloudmetrics-saas-platform",
-   "featured": true,
-   "caseStudy": {
-    "headline": "Blueprint: real-time telemetry and automated usage-based billing for a multi-tenant SaaS",
-    "overview": "A SaaS vendor needs to ingest thousands of metric events per second, calculate usage tiers live and reconcile monthly billing across hundreds of tenants. This blueprint shows the architecture and delivery plan we use for this class of problem.",
-    "clientOverview": "Typical fit: an infrastructure or analytics SaaS company that bills customers by usage.",
-    "challenge": "Batch processing causes hours of data delay, billing discrepancies and slow dashboards at peak traffic.",
-    "solution": "An event-driven pipeline on Redis Streams, time-partitioned PostgreSQL (TimescaleDB) storage and a live WebSocket dashboard, with usage tiers synced to Stripe invoicing.",
-    "keyFeatures": [
-     "Live telemetry charts with low-latency updates (design target: under 100 ms)",
-     "Automated usage tiers synced to Stripe invoicing",
-     "Multi-tenant roles, permissions & audit logs"
-    ],
-    "developmentProcess": [
-     {
-      "phase": "01 Discovery",
-      "detail": "Map the time-series schema, retention and indexing strategy."
-     },
-     {
-      "phase": "02 Ingestion",
-      "detail": "Build rate-limited streaming services with back-pressure."
-     },
-     {
-      "phase": "03 Dashboard",
-      "detail": "Virtualised tables and live charts for large tenants."
-     },
-     {
-      "phase": "04 Launch",
-      "detail": "Load-test beyond the expected peak before rollout."
-     }
-    ],
-    "architectureNotes": "Edge-hosted Next.js frontend backed by TimescaleDB, Redis, and PostgreSQL microservices.",
-    "results": [
-     {
-      "metric": "< 100 ms",
-      "label": "Target query latency"
-     },
-     {
-      "metric": "99.9%+",
-      "label": "Target platform uptime"
-     },
-     {
-      "metric": "Automated",
-      "label": "Usage-to-invoice reconciliation"
-     }
-    ]
-   }
-  },
-  {
-   "id": "omnipress-headless-cms",
-   "isPlaceholder": true,
-   "badge": "Headless CMS",
-   "title": "OmniPress",
-   "category": "CMS",
-   "clientType": "Solution blueprint · Multi-site publishing",
-   "description": "How we would unify several websites and editorial teams on one headless content platform.",
-   "image": "/images/projects/project-cms.svg",
-   "technologies": [
-    "Next.js",
-    "TypeScript",
-    "Strapi",
-    "GraphQL",
-    "AWS S3",
-    "CloudFront"
-   ],
-   "url": "#projects",
-   "caseStudyUrl": "/case-study/?id=omnipress-headless-cms",
-   "featured": true,
-   "caseStudy": {
-    "headline": "Blueprint: one multilingual content platform with fast page loads worldwide",
-    "overview": "A publisher running several separate WordPress sites wants one central content engine feeding web and mobile, with regional editors and consistent branding. This blueprint shows how we approach the migration and the target architecture.",
-    "clientOverview": "Typical fit: a media, education or multi-brand company with several sites and editorial teams.",
-    "challenge": "Slow preview builds, no granular editorial permissions, inconsistent branding across regions, and the risk of losing search rankings during migration.",
-    "solution": "A modular Strapi CMS with custom workflows, Next.js incremental static regeneration, automated CDN purging, and a redirect map so every old URL keeps its search equity.",
-    "keyFeatures": [
-     "Visual block builder with live mobile preview",
-     "Multi-language workflows with version rollback",
-     "Edge-cached GraphQL API"
-    ],
-    "developmentProcess": [
-     {
-      "phase": "01 Content model",
-      "detail": "Structured schemas and localisation rules."
-     },
-     {
-      "phase": "02 API layer",
-      "detail": "Strapi extensions, image pipeline and CDN hooks."
-     },
-     {
-      "phase": "03 Frontend",
-      "detail": "Next.js templates with dynamic Open Graph images."
-     },
-     {
-      "phase": "04 Migration",
-      "detail": "Scripted content migration with 301 redirects and SEO checks."
-     }
-    ],
-    "architectureNotes": "Central Strapi core behind Cloudflare CDN, rendered by Next.js on Vercel Edge.",
-    "results": [
-     {
-      "metric": "90+",
-      "label": "Target PageSpeed score"
-     },
-     {
-      "metric": "Self-serve",
-      "label": "Publishing without developer help"
-     },
-     {
-      "metric": "One",
-      "label": "Content hub for every site"
-     }
-    ]
-   }
-  },
-  {
-   "id": "logiops-custom-software",
-   "isPlaceholder": true,
-   "badge": "Custom Software",
-   "title": "LogiOps",
-   "category": "Custom Software",
-   "clientType": "Solution blueprint · Logistics operations",
-   "description": "How we would replace phone-and-spreadsheet dispatch with live fleet tracking and warehouse scanning.",
-   "image": "/images/projects/project-custom.svg",
-   "technologies": [
-    "Vue",
-    "Python",
-    "FastAPI",
-    "PostgreSQL",
-    "Redis",
-    "Leaflet"
-   ],
-   "url": "#projects",
-   "caseStudyUrl": "/case-study/?id=logiops-custom-software",
-   "featured": true,
-   "caseStudy": {
-    "headline": "Blueprint: automated fleet dispatch and real-time warehouse scanning",
-    "overview": "A regional logistics business coordinating vehicles and warehouses by phone and spreadsheets wants automated route assignment and live tracking. This blueprint shows the system we would design and how we would roll it out safely.",
-    "clientOverview": "Typical fit: a distributor or freight operator with multiple hubs and its own fleet.",
-    "challenge": "Manual dispatching causes inefficient routes, delayed tracking updates and check-in bottlenecks at warehouses.",
-    "solution": "An async FastAPI platform with live telematics, a tablet-optimised warehouse app with offline barcode scanning, and heuristic route optimisation.",
-    "keyFeatures": [
-     "Live fleet map with driver status",
-     "Barcode scanning with offline sync",
-     "Automated payload balancing"
-    ],
-    "developmentProcess": [
-     {
-      "phase": "01 Workflow mapping",
-      "detail": "On-site review of warehouse and dispatch processes."
-     },
-     {
-      "phase": "02 Routing engine",
-      "detail": "Route optimisation service in Python."
-     },
-     {
-      "phase": "03 Tablet UI",
-      "detail": "High-contrast interface for rugged devices."
-     },
-     {
-      "phase": "04 Pilot",
-      "detail": "Small pilot fleet before full rollout."
-     }
-    ],
-    "architectureNotes": "FastAPI services with Redis pub/sub for live map coordinates and a PostgreSQL backend.",
-    "results": [
-     {
-      "metric": "Live",
-      "label": "Fleet map with driver status"
-     },
-     {
-      "metric": "Offline",
-      "label": "Scanning that syncs when back online"
-     },
-     {
-      "metric": "Phased",
-      "label": "Pilot-first rollout"
-     }
-    ]
-   }
-  },
-  {
-   "id": "finvault-banking-gateway",
-   "isPlaceholder": true,
-   "badge": "FinTech",
-   "title": "FinVault",
-   "category": "Web App",
-   "clientType": "Solution blueprint · Payments & ledger",
-   "description": "How we would design a multi-currency payment gateway with an auditable double-entry ledger.",
-   "image": "/images/projects/project-fintech.svg",
-   "technologies": [
-    "React",
-    "TypeScript",
-    "Go",
-    "PostgreSQL",
-    "Kafka",
-    "Redis"
-   ],
-   "url": "#projects",
-   "caseStudyUrl": "/case-study/?id=finvault-banking-gateway",
-   "featured": false,
-   "caseStudy": {
-    "headline": "Blueprint: multi-currency settlements on an auditable double-entry ledger",
-    "overview": "A payments business needs to process cross-border transactions in multiple currencies with instant reconciliation and a clear audit trail. This blueprint shows the ledger design, event architecture and security controls we would use.",
-    "clientOverview": "Typical fit: a fintech or marketplace moving money between customers, merchants and banks.",
-    "challenge": "Slow FX settlement confirmations, manual reconciliation errors and opaque transaction auditing.",
-    "solution": "Go services with Kafka event streaming, a strict double-entry ledger with idempotent writes, and a client portal with approval workflows for large transfers.",
-    "keyFeatures": [
-     "Real-time FX rate lock",
-     "Immutable double-entry ledger",
-     "Multi-signatory approvals for large transfers"
-    ],
-    "developmentProcess": [
-     {
-      "phase": "01 Compliance",
-      "detail": "Audit model, idempotency rules and encryption design."
-     },
-     {
-      "phase": "02 Ledger engine",
-      "detail": "ACID transactional core in Go."
-     },
-     {
-      "phase": "03 Client portal",
-      "detail": "Live ledger dashboard with FX widgets."
-     },
-     {
-      "phase": "04 Security",
-      "detail": "Independent security review before go-live."
-     }
-    ],
-    "architectureNotes": "Go microservices with Kafka event processing, TLS 1.3, and PostgreSQL.",
-    "results": [
-     {
-      "metric": "Double-entry",
-      "label": "Ledger with a full audit trail"
-     },
-     {
-      "metric": "Idempotent",
-      "label": "Safe retries on every transaction"
-     },
-     {
-      "metric": "Multi-sig",
-      "label": "Approvals for large transfers"
-     }
-    ]
-   }
-  }
- ],
  "whyChooseUs": [
   {
    "icon": "target",
@@ -685,156 +375,6 @@
    ]
   }
  ],
- "technologies": [
-  {
-   "category": "Frontend",
-   "description": "Responsive, accessible interfaces and single-page applications.",
-   "skills": [
-    {
-     "name": "React",
-     "logo": "react"
-    },
-    {
-     "name": "Next.js",
-     "logo": "nextdotjs"
-    },
-    {
-     "name": "TypeScript",
-     "logo": "typescript"
-    },
-    {
-     "name": "Tailwind CSS",
-     "logo": "tailwindcss"
-    },
-    {
-     "name": "Vue",
-     "logo": "vuedotjs"
-    },
-    {
-     "name": "Vite",
-     "logo": "vite"
-    }
-   ]
-  },
-  {
-   "category": "Backend & APIs",
-   "description": "Secure, scalable services, event streaming, and high-performance APIs.",
-   "skills": [
-    {
-     "name": "Node.js",
-     "logo": "nodedotjs"
-    },
-    {
-     "name": "Python",
-     "logo": "python"
-    },
-    {
-     "name": "FastAPI",
-     "logo": "fastapi"
-    },
-    {
-     "name": "Go",
-     "logo": "go"
-    },
-    {
-     "name": "GraphQL",
-     "logo": "graphql"
-    },
-    {
-     "name": "REST APIs",
-     "logo": "openapiinitiative"
-    },
-    {
-     "name": "WebSockets",
-     "logo": "socketdotio"
-    },
-    {
-     "name": "Kafka",
-     "logo": "apachekafka"
-    },
-    {
-     "name": "RabbitMQ",
-     "logo": "rabbitmq"
-    }
-   ]
-  },
-  {
-   "category": "Databases & Caching",
-   "description": "Relational modeling, caching layers, and time-series storage.",
-   "skills": [
-    {
-     "name": "PostgreSQL",
-     "logo": "postgresql"
-    },
-    {
-     "name": "Redis",
-     "logo": "redis"
-    },
-    {
-     "name": "TimescaleDB",
-     "logo": "timescale"
-    },
-    {
-     "name": "Prisma",
-     "logo": "prisma"
-    },
-    {
-     "name": "Drizzle",
-     "logo": "drizzle"
-    },
-    {
-     "name": "MongoDB",
-     "logo": "mongodb"
-    },
-    {
-     "name": "Supabase",
-     "logo": "supabase"
-    }
-   ]
-  },
-  {
-   "category": "Cloud, DevOps & CMS",
-   "description": "Deployment pipelines, containers, cloud hosting, and headless platforms.",
-   "skills": [
-    {
-     "name": "Docker",
-     "logo": "docker"
-    },
-    {
-     "name": "AWS",
-     "icon": "aws"
-    },
-    {
-     "name": "Kubernetes",
-     "logo": "kubernetes"
-    },
-    {
-     "name": "Vercel",
-     "logo": "vercel"
-    },
-    {
-     "name": "Cloudflare",
-     "logo": "cloudflare"
-    },
-    {
-     "name": "GitHub Actions",
-     "logo": "githubactions"
-    },
-    {
-     "name": "Firebase",
-     "logo": "firebase"
-    },
-    {
-     "name": "Strapi",
-     "logo": "strapi"
-    },
-    {
-     "name": "Contentful",
-     "logo": "contentful"
-    }
-   ]
-  }
- ],
  "about": {
   "badge": "ABOUT THINKVISTAR",
   "headline": "Engineering‑first, from day one.",
@@ -842,7 +382,7 @@
   "paragraphs": [
    "Thinkvistar LLP was founded in 2026 in Nallasopara East, in the Mumbai Metropolitan Region, with an engineering-first mindset: every technical decision should map to a business outcome, and every system should be easy for your team to own after we hand it over.",
    "Whether you are launching a multi-tenant SaaS product, moving to a headless CMS, modernising an ageing system or automating document-heavy work, you work directly with the senior engineers who design and build it — with weekly demos, written updates and no account-manager layer in between.",
-   "We work with clients across India and remotely with teams in the US, UK and Europe. Our current clients include healthcare and home-care providers such as Viora Healthcare, Viva Homecare and The Walk."
+   "We work with clients across India and remotely with teams in the US, UK and Europe, including Devendra Seva, Pramod Jewellers, Matrix Design Studio and Sanskruti Builder & Developers."
   ],
   "highlights": [
    {
@@ -1274,22 +814,27 @@
   "title": "Trusted by growing businesses",
   "items": [
    {
-    "name": "Viora Healthcare",
-    "logo": "/images/clients/viora-healthcare.webp",
-    "url": "https://viorahealthcare.in/",
-    "industry": "Healthcare"
+    "name": "Devendra Seva",
+    "logo": "/images/clients/devendra-seva.jpg",
+    "url": "https://devendraseva.com/",
+    "industry": "Social & Community Welfare"
    },
    {
-    "name": "Viva Homecare",
-    "logo": "/images/clients/viva-homecare.webp",
-    "url": "https://vivahomecare.in/",
-    "industry": "Home healthcare"
+    "name": "Pramod Jewellers",
+    "logo": "/images/clients/pramod-jewellers.png",
+    "url": "https://pramodjewellers.in/",
+    "industry": "Jewellery Retail"
    },
    {
-    "name": "The Walk",
-    "logo": "/images/clients/the-walk.webp",
-    "url": "https://thewalkphysio.com/",
-    "industry": "Physiotherapy"
+    "name": "Matrix Design Studio",
+    "logo": "/images/clients/matrix-design-studio.svg",
+    "url": "https://matrixdesignstudio.co.in/",
+    "industry": "Architecture & Interior Design"
+   },
+   {
+    "name": "Sanskruti Builder & Developers",
+    "logo": "/images/clients/sanskruti-builders.png",
+    "industry": "Real Estate & Construction"
    }
   ]
  },
