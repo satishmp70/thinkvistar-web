@@ -45,6 +45,26 @@ A: Every project includes a 30-day warranty after completion, during which we fi
 Q: Which technologies do you work with?
 A: Mainly TypeScript, React and Next.js on the front end; Node.js, Python (FastAPI) and Go on the back end; PostgreSQL, Redis and MongoDB for data; and AWS, Vercel, Cloudflare and Docker for hosting. See the full technology stack and how we choose it.
 
+## Software Products: Real Estate, School, Hospital | Thinkvistar
+URL: https://thinkvistar.com/products/
+Explore Thinkvistar software products: Real Estate CMS (PWA), School Management System with bus tracking app, Hospital CMS, and HRMS & Project Management.
+
+## Real Estate CMS & Construction ERP (PWA) | Thinkvistar
+URL: https://thinkvistar.com/products/real-estate-cms/
+End-to-end Real Estate CMS (PWA) for builders: project hierarchy, 3D tours, DPR, procurement, CRM, milestone recovery, RERA escrow, and Tally sync.
+
+## School Management System & Bus Tracking App | Thinkvistar
+URL: https://thinkvistar.com/products/school-management-system/
+Complete School Management System with web ERP, parent, student and teacher mobile app, plus real-time GPS school bus tracking and fee reminders.
+
+## Hospital Management CMS: OPD, IPD & Billing | Thinkvistar
+URL: https://thinkvistar.com/products/hospital-management-cms/
+Hospital Management CMS for clinics and hospitals covering patient registration, OPD, IPD, EMR, doctor scheduling, lab, pharmacy, and billing.
+
+## HRMS & Project Management System | Thinkvistar
+URL: https://thinkvistar.com/products/hrms-project-management/
+Combined HRMS and Project Management system for employee onboarding, attendance, leave, payroll, tasks, milestones and time tracking.
+
 ## Industry Software: Healthcare, Fintech, Retail | Thinkvistar
 URL: https://thinkvistar.com/industries/
 How Thinkvistar builds software for healthcare, fintech, e-commerce, logistics, real estate and SaaS businesses — typical projects, data rules and integrations.

@@ -1,4 +1,4 @@
-import{a as i,b as a}from"./chunk-R5U555JY.js";import{a as d,b as h}from"./chunk-PM6H2N5Y.js";function p(n){document.title=`Case Study Not Found \u2014 ${i.company.name}`,n.innerHTML=`
+import{a as i,b as a}from"./chunk-Y7XFU5MG.js";import{a as d,b as h}from"./chunk-PM6H2N5Y.js";function p(n){document.title=`Case Study Not Found \u2014 ${i.company.name}`,n.innerHTML=`
     <div class="not-found">
       <h2>Case Study Not Found</h2>
       <p>The requested case study could not be located.</p>
@@ -82,4 +82,4 @@ import{a as i,b as a}from"./chunk-R5U555JY.js";import{a as d,b as h}from"./chunk
           <a href="/contact/" class="btn btn-white btn-lg">Book a Consultation</a>
         </div>
       </div>
-    </div>`}h(()=>{let n=d("csCompanyName"),e=d("csFooterCopyright");n&&(n.textContent=i.company.shortName||i.company.name),e&&(e.textContent=i.footer.copyright);let s=d("caseStudyContainer");if(!s)return;let l=new URLSearchParams(window.location.search).get("id"),c=i.projects.find(o=>o.id===l);c?v(s,c):p(s)});
+    </div>`}h(()=>{let n=d("csCompanyName"),e=d("csFooterCopyright");n&&(n.textContent=i.company.shortName||i.company.name),e&&(e.textContent=i.footer.copyright);let s=d("caseStudyContainer");if(!s)return;let l=new URLSearchParams(window.location.search).get("id"),c=(i.projects||[]).find(o=>o.id===l);c?v(s,c):p(s)});

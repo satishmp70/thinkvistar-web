@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" role="img" aria-label="Matrix Design Studio">
+  <title>Matrix Design Studio</title>
+  
+  <defs>
+    <clipPath id="room"><rect x="255" y="60" width="290" height="680"/></clipPath>
+  </defs>
+  <g clip-path="url(#room)" fill="none" stroke="#a8693a" stroke-width="20">
+    <path d="M255 282C335 222 470 187 545 135"/>
+    <path d="M255 345C305 402 360 430 400 445C460 462 520 480 545 505"/>
+    <path d="M255 672C335 655 460 622 545 572"/>
+  </g>
+  <circle cx="400" cy="400" r="356" fill="none" stroke="#1d1c1a" stroke-width="42"/>
+  <g fill="#1d1c1a">
+    <rect x="213" y="96" width="42" height="630"/>
+    <rect x="545" y="96" width="42" height="630"/>
+  </g>
+  <path d="M234 112L400 428L566 112" fill="none" stroke="#1d1c1a" stroke-width="46" stroke-linejoin="miter" stroke-miterlimit="10"/>
+</svg>

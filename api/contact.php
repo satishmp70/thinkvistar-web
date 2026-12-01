@@ -263,6 +263,20 @@ $source = $_POST['_source'] ?? 'Website';
 $source = is_array($source) ? 'Website' : cleanHeader($source);
 $rows['Submitted From'] = function_exists('mb_substr') ? mb_substr($source, 0, 200, 'UTF-8') : substr($source, 0, 200);
 
+$landingPage = $_POST['_landingPage'] ?? '';
+$landingPage = is_array($landingPage) ? '' : cleanHeader($landingPage);
+$landingPage = function_exists('mb_substr') ? mb_substr($landingPage, 0, 150, 'UTF-8') : substr($landingPage, 0, 150);
+if ($landingPage !== '') {
+    $rows['Landing Page'] = $landingPage;
+}
+
+$visitedPages = $_POST['_visitedPages'] ?? '';
+$visitedPages = is_array($visitedPages) ? '' : cleanHeader($visitedPages);
+$visitedPages = function_exists('mb_substr') ? mb_substr($visitedPages, 0, 500, 'UTF-8') : substr($visitedPages, 0, 500);
+if ($visitedPages !== '') {
+    $rows['Pages Visited'] = $visitedPages;
+}
+
 // -------------------------------------------------------------------------
 // Rate limit: at most max_per_hour accepted enquiries per visitor per hour.
 // The counter file is locked for the whole read-check-write sequence, so
@@ -456,6 +470,13 @@ function buildTextBody(array $rows)
 
 $baseSubject = $config['subject'] ?? 'New Contact Form Enquiry';
 $subject = $baseSubject . ' from ' . cleanHeader($name);
+if ($phone !== '') {
+    $subject .= ' (' . cleanHeader($phone) . ')';
+}
+if ($visitedPages !== '') {
+    $shortTrail = function_exists('mb_substr') ? mb_substr($visitedPages, 0, 90, 'UTF-8') : substr($visitedPages, 0, 90);
+    $subject .= ' | Visited: ' . $shortTrail;
+}
 $htmlBody = buildHtmlBody($rows, $subject);
 $textBody = buildTextBody($rows);
 
