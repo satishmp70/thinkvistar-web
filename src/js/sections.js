@@ -142,7 +142,7 @@ function renderClients() {
 /** All matching projects are rendered; the category filter then only toggles `hidden` (no data needed at runtime). */
 function renderProjects() {
   const container = byId('projectsContainer');
-  if (!container) return;
+  if (!container || !data.projects) return;
   let projects = container.dataset.featured === 'true' ? data.projects.filter((p) => p.featured) : data.projects;
   projects = limited(container, projects);
   container.innerHTML = projects.map((project, index) => `

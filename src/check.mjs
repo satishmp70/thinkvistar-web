@@ -21,7 +21,7 @@ const SERVICE_WIDTHS = [320, 360, 390, 768, 1024];
 
 const indexable = pages.filter((p) => p.sitemap);
 const services = indexable.filter((p) => /^\/services\/[^/]+\/$/.test(p.path));
-const firstProject = JSON.parse(fs.readFileSync(new URL('./site-data.json', import.meta.url), 'utf8')).projects[0].id;
+const firstProject = JSON.parse(fs.readFileSync(new URL('./site-data.json', import.meta.url), 'utf8')).projects?.[0]?.id;
 
 /** @type {{route:string, viewport:object, label:string, status:number, h1:number|null}[]} */
 const cases = [];
@@ -34,7 +34,10 @@ for (const p of services) {
     cases.push({ route: p.path, viewport: { width, height: 800, isMobile: width < 768 }, label: `${width}px`, status: 200, h1: 1 });
   }
 }
-for (const [route, h1] of [[`/case-study/?id=${firstProject}`, 1], ['/case-study/?id=does-not-exist', 0]]) {
+const caseStudyRoutes = firstProject
+  ? [[`/case-study/?id=${firstProject}`, 1], ['/case-study/?id=does-not-exist', 0]]
+  : [['/case-study/?id=does-not-exist', 0]];
+for (const [route, h1] of caseStudyRoutes) {
   cases.push({ route, viewport: MOBILE, label: 'mobile 390', status: 200, h1 });
   cases.push({ route, viewport: DESKTOP, label: 'desktop 1366', status: 200, h1 });
 }

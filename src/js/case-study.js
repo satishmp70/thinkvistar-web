@@ -115,7 +115,7 @@ onReady(() => {
   const container = byId('caseStudyContainer');
   if (!container) return;
   const id = new URLSearchParams(window.location.search).get('id');
-  const project = data.projects.find((candidate) => candidate.id === id);
+  const project = (data.projects || []).find((candidate) => candidate.id === id);
   if (project) renderProject(container, project);
   else renderNotFound(container);
 });
