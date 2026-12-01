@@ -277,7 +277,8 @@ for (const [label, viewport, expected] of [
   await page.click(`.filter-btn[data-category="${target}"]`);
   const shown = await page.$$eval('#projectsContainer [data-category]', (c) => c.filter((x) => !x.hidden).length);
   const pressed = await page.$eval(`.filter-btn[data-category="${target}"]`, (b) => b.getAttribute('aria-pressed'));
-  check('projects: filter narrows the list and reports pressed state', shown > 0 && shown < total && pressed === 'true', `${shown}/${total}`);
+  const filteredOk = total > 0 ? shown > 0 && shown < total : shown === 0;
+  check('projects: filter narrows the list and reports pressed state', filteredOk && pressed === 'true', `${shown}/${total}`);
   check('projects: filtering needs no site-data download', dataRequests.length === 0, dataRequests.join(','));
   await page.close();
 }

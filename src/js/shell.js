@@ -7,7 +7,7 @@ import { CLOSE_ICON, HAMBURGER_ICON } from './lib/nav-icons.js';
 const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
 /** Elements that must not be reachable while the drawer is open. */
-const backgroundRegions = () => document.querySelectorAll('.top-bar, main, .site-footer, .skip-link, .site-header .brand-logo, .site-header nav, .site-header .nav-actions .btn');
+const backgroundRegions = () => document.querySelectorAll('.top-bar, main, .site-footer, .skip-link, .site-header .brand-logo, .site-header nav, .site-header .nav-actions .btn, .floating-whatsapp');
 
 function initScrolledHeader() {
   const header = document.querySelector('.site-header');
